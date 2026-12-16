@@ -1,23 +1,35 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { RouteError, RouteNotFound } from "@/components/layout/route-states";
+import { WeatherDashboard } from "@/components/weather/weather-dashboard";
+import { DashboardSkeleton } from "@/components/weather/weather-states";
+import { DEFAULT_CITY } from "@/lib/constants";
+import { weatherQueryOptions } from "@/services/weatherApi";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "WeatherNow — Live Weather & 7-Day Forecast" },
+      { name: "description", content: "Search live weather worldwide with current conditions, hourly forecasts, and a clear 7-day outlook." },
+      { property: "og:title", content: "WeatherNow — Live Weather & 7-Day Forecast" },
+      { property: "og:description", content: "Beautiful, live weather for every place that matters." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  loader: async ({ context }) => {
+    await context.queryClient.ensureQueryData(weatherQueryOptions(DEFAULT_CITY)).catch(() => undefined);
+  },
+  pendingComponent: DashboardSkeleton,
+  errorComponent: RouteError,
+  notFoundComponent: RouteNotFound,
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="mx-auto min-h-[70vh] max-w-[1400px] px-4 py-7 sm:px-6 sm:py-10 lg:px-8">
+      <WeatherDashboard />
+    </main>
   );
 }
