@@ -10,7 +10,12 @@ export function AppFooter() {
         </div>
         <p>
           Live weather powered by{" "}
-          <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" className="font-medium text-primary underline-offset-4 hover:underline">
+          <a
+            href="https://open-meteo.com/"
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-primary underline-offset-4 hover:underline"
+          >
             Open-Meteo
           </a>
         </p>

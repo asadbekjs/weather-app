@@ -32,7 +32,9 @@ export function useGeolocation(onLocation: (city: City) => void) {
           2: "Your location couldn’t be determined. Please search for your city instead.",
           3: "The location request timed out. Try again or search for your city.",
         };
-        setError(messages[locationError.code] ?? "We couldn’t access your location. Please try again.");
+        setError(
+          messages[locationError.code] ?? "We couldn’t access your location. Please try again.",
+        );
         setIsLocating(false);
       },
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 10 * 60 * 1000 },

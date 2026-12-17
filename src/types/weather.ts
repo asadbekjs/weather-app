@@ -32,6 +32,7 @@ export interface HourlyWeather {
   precipitationProbability: number;
   visibility: number;
   uvIndex: number;
+  isDay: boolean;
 }
 
 export interface DailyWeather {

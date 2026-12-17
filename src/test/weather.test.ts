@@ -19,12 +19,13 @@ describe("Temperature units", () => {
 describe("Hourly forecast", () => {
   it("returns the current hour and the following 23 hours", () => {
     const hourly: HourlyWeather[] = Array.from({ length: 30 }, (_, index) => ({
-      time: `2026-12-16T${String(index).padStart(2, "0")}:00`,
+      time: new Date(Date.UTC(2026, 11, 16, index)).toISOString().slice(0, 16),
       temperature: index,
       weatherCode: 0,
       precipitationProbability: 0,
       visibility: 10000,
       uvIndex: 0,
+      isDay: index >= 7 && index < 17,
     }));
 
     const next24Hours = getNext24Hours(hourly, "2026-12-16T05:15");
@@ -67,6 +68,7 @@ describe("Open-Meteo caching", () => {
         precipitation_probability: [10, 20],
         visibility: [12000, 14000],
         uv_index: [2.1, 2.4],
+        is_day: [1, 1],
       },
       daily: {
         time: ["2026-12-16"],
@@ -118,10 +120,17 @@ describe("Open-Meteo caching", () => {
           precipitation_probability: [0, 10],
           visibility: [5000, 12000],
           uv_index: [1, 2.1],
+          is_day: [1, 1],
         },
         daily: {
-          time: [], weather_code: [], temperature_2m_max: [], temperature_2m_min: [],
-          precipitation_probability_max: [], sunrise: [], sunset: [], uv_index_max: [],
+          time: [],
+          weather_code: [],
+          temperature_2m_max: [],
+          temperature_2m_min: [],
+          precipitation_probability_max: [],
+          sunrise: [],
+          sunset: [],
+          uv_index_max: [],
         },
       }),
     } as Response);

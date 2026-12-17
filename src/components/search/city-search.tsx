@@ -105,7 +105,10 @@ export function CitySearch({ onSelect }: { onSelect: (city: City) => void }) {
               <LoaderCircle className="size-4 animate-spin text-primary" /> Finding cities…
             </div>
           ) : search.isError ? (
-            <div role="alert" className="flex items-start gap-3 px-3 py-4 text-sm text-muted-foreground">
+            <div
+              role="alert"
+              className="flex items-start gap-3 px-3 py-4 text-sm text-muted-foreground"
+            >
               <AlertCircle className="mt-0.5 size-4 shrink-0 text-destructive" />
               <span>{search.error.message}</span>
             </div>
@@ -124,7 +127,9 @@ export function CitySearch({ onSelect }: { onSelect: (city: City) => void }) {
                     onMouseEnter={() => setActiveIndex(index)}
                     onClick={() => selectCity(city)}
                     className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors ${
-                      activeIndex === index ? "bg-accent text-accent-foreground" : "hover:bg-accent/70"
+                      activeIndex === index
+                        ? "bg-accent text-accent-foreground"
+                        : "hover:bg-accent/70"
                     }`}
                   >
                     <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">

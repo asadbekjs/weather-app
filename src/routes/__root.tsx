@@ -83,10 +83,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "WeatherNow — Your sky, simplified" },
-      { name: "description", content: "Live worldwide weather, hourly updates, and 7-day forecasts." },
+      {
+        name: "description",
+        content: "Live worldwide weather, hourly updates, and 7-day forecasts.",
+      },
       { name: "author", content: "WeatherNow" },
       { property: "og:title", content: "WeatherNow — Your sky, simplified" },
-      { property: "og:description", content: "Live worldwide weather, hourly updates, and 7-day forecasts." },
+      {
+        property: "og:description",
+        content: "Live worldwide weather, hourly updates, and 7-day forecasts.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0F172A" },

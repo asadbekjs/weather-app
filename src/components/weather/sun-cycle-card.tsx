@@ -15,7 +15,9 @@ export function SunCycleCard({ weather }: { weather: WeatherData }) {
     <Card className="flex min-h-[340px] flex-col rounded-3xl border-border/70 p-6 shadow-soft sm:p-7">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">Sun cycle</p>
+          <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+            Sun cycle
+          </p>
           <h2 className="mt-2 font-display text-xl font-bold">Sunrise & sunset</h2>
         </div>
         <span className="rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-secondary-foreground">
@@ -24,8 +26,20 @@ export function SunCycleCard({ weather }: { weather: WeatherData }) {
       </div>
 
       <div className="relative my-5 flex flex-1 items-center justify-center overflow-hidden">
-        <svg viewBox="0 0 300 120" className="w-full max-w-xs overflow-visible" role="img" aria-label={`Sun position for ${cityTime(weather.current.time)}`}>
-          <path d="M20 100 Q150 -40 280 100" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="5 7" className="text-border" />
+        <svg
+          viewBox="0 0 300 120"
+          className="w-full max-w-xs overflow-visible"
+          role="img"
+          aria-label={`Sun position for ${cityTime(weather.current.time)}`}
+        >
+          <path
+            d="M20 100 Q150 -40 280 100"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeDasharray="5 7"
+            className="text-border"
+          />
           <line x1="10" x2="290" y1="100" y2="100" stroke="currentColor" className="text-border" />
           <circle cx={sunX} cy={sunY} r="15" className="fill-accent/15" />
           <circle cx={sunX} cy={sunY} r="8" className="fill-accent" />

@@ -24,6 +24,7 @@ interface OpenMeteoResponse {
     precipitation_probability: Array<number | null>;
     visibility: Array<number | null>;
     uv_index: Array<number | null>;
+    is_day: Array<number | null>;
   };
   daily: {
     time: string[];
@@ -66,6 +67,7 @@ export async function fetchWeather(city: City): Promise<WeatherData> {
       "precipitation_probability",
       "visibility",
       "uv_index",
+      "is_day",
     ].join(","),
     daily: [
       "weather_code",
@@ -84,7 +86,9 @@ export async function fetchWeather(city: City): Promise<WeatherData> {
   try {
     response = await fetch(`https://api.open-meteo.com/v1/forecast?${params.toString()}`);
   } catch {
-    throw new Error("We couldn’t connect to the weather service. Check your connection and try again.");
+    throw new Error(
+      "We couldn’t connect to the weather service. Check your connection and try again.",
+    );
   }
 
   if (!response.ok) {
@@ -121,6 +125,7 @@ export async function fetchWeather(city: City): Promise<WeatherData> {
       precipitationProbability: data.hourly.precipitation_probability[index] ?? 0,
       visibility: data.hourly.visibility[index] ?? 0,
       uvIndex: data.hourly.uv_index[index] ?? 0,
+      isDay: data.hourly.is_day[index] === 1,
     })),
     daily: data.daily.time.slice(0, 7).map((date, index) => ({
       date,

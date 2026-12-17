@@ -4,7 +4,12 @@ import { toast } from "sonner";
 import { WeatherIcon } from "@/components/weather/weather-icon";
 import { Button } from "@/components/ui/button";
 import { useWeather } from "@/lib/weather-context";
-import { cityLocationLabel, formatCityDateTime, formatTemperature, getWeatherDescription } from "@/lib/weather";
+import {
+  cityLocationLabel,
+  formatCityDateTime,
+  formatTemperature,
+  getWeatherDescription,
+} from "@/lib/weather";
 import type { City, WeatherData } from "@/types/weather";
 
 export function CurrentWeatherCard({ city, weather }: { city: City; weather: WeatherData }) {
@@ -14,7 +19,9 @@ export function CurrentWeatherCard({ city, weather }: { city: City; weather: Wea
 
   function handleFavorite() {
     toggleFavorite(city);
-    toast.success(favorite ? `${city.name} removed from favorites` : `${city.name} saved to favorites`);
+    toast.success(
+      favorite ? `${city.name} removed from favorites` : `${city.name} saved to favorites`,
+    );
   }
 
   return (
@@ -34,18 +41,25 @@ export function CurrentWeatherCard({ city, weather }: { city: City; weather: Wea
               </span>
               Live conditions
             </div>
-            <h2 id="current-location" className="flex items-center gap-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            <h2
+              id="current-location"
+              className="flex items-center gap-2 font-display text-2xl font-bold tracking-tight sm:text-3xl"
+            >
               <MapPin className="size-5 shrink-0 text-weather-accent" />
               <span className="truncate">{city.name}</span>
             </h2>
             <p className="mt-1 truncate text-sm text-weather-muted">{cityLocationLabel(city)}</p>
-            <p className="mt-2 text-xs text-weather-muted">{formatCityDateTime(weather.current.time)}</p>
+            <p className="mt-2 text-xs text-weather-muted">
+              {formatCityDateTime(weather.current.time)}
+            </p>
           </div>
           <Button
             type="button"
             variant="ghost"
             size="icon"
-            aria-label={favorite ? `Remove ${city.name} from favorites` : `Add ${city.name} to favorites`}
+            aria-label={
+              favorite ? `Remove ${city.name} from favorites` : `Add ${city.name} to favorites`
+            }
             aria-pressed={favorite}
             onClick={handleFavorite}
             className="size-11 shrink-0 rounded-full bg-weather-foreground/8 text-weather-foreground hover:bg-weather-foreground/15 hover:text-weather-foreground"

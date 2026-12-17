@@ -26,7 +26,10 @@ export function HourlyForecast({ weather }: { weather: WeatherData }) {
           Hourly forecast
         </span>
       </div>
-      <ol className="weather-scrollbar flex snap-x gap-2 overflow-x-auto pb-3" aria-label="24 hour weather forecast">
+      <ol
+        className="weather-scrollbar flex snap-x gap-2 overflow-x-auto pb-3"
+        aria-label="24 hour weather forecast"
+      >
         {hours.map((hour, index) => (
           <li
             key={hour.time}
@@ -34,11 +37,20 @@ export function HourlyForecast({ weather }: { weather: WeatherData }) {
               index === 0 ? "border-primary/25 bg-primary/8" : "border-transparent bg-secondary/45"
             }`}
           >
-            <span className={`text-xs font-semibold ${index === 0 ? "text-primary" : "text-muted-foreground"}`}>
+            <span
+              className={`text-xs font-semibold ${index === 0 ? "text-primary" : "text-muted-foreground"}`}
+            >
               {index === 0 ? "Now" : formatHour(hour.time)}
             </span>
-            <WeatherIcon code={hour.weatherCode} size={30} className="my-4 text-foreground/75" />
-            <span className="font-display text-lg font-bold">{formatTemperature(hour.temperature, unit)}</span>
+            <WeatherIcon
+              code={hour.weatherCode}
+              isDay={hour.isDay}
+              size={30}
+              className="my-4 text-foreground/75"
+            />
+            <span className="font-display text-lg font-bold">
+              {formatTemperature(hour.temperature, unit)}
+            </span>
             <span className="mt-3 flex items-center gap-1 text-[11px] font-medium text-primary">
               <Droplets className="size-3" /> {hour.precipitationProbability}%
             </span>

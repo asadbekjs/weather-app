@@ -1,10 +1,6 @@
 import type { HourlyWeather, TemperatureUnit } from "@/types/weather";
 
-export function formatTemperature(
-  celsius: number,
-  unit: TemperatureUnit,
-  includeUnit = false,
-) {
+export function formatTemperature(celsius: number, unit: TemperatureUnit, includeUnit = false) {
   const value = unit === "fahrenheit" ? celsius * (9 / 5) + 32 : celsius;
   return `${Math.round(value)}°${includeUnit ? (unit === "celsius" ? "C" : "F") : ""}`;
 }

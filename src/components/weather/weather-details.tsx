@@ -13,12 +13,23 @@ interface DetailCardProps {
   iconClassName: string;
 }
 
-function DetailCard({ label, value, description, icon: Icon, progress, iconClassName }: DetailCardProps) {
+function DetailCard({
+  label,
+  value,
+  description,
+  icon: Icon,
+  progress,
+  iconClassName,
+}: DetailCardProps) {
   return (
     <Card className="group rounded-3xl border-border/70 p-5 shadow-soft transition-transform duration-300 hover:-translate-y-1">
       <div className="flex items-start justify-between gap-3">
-        <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">{label}</p>
-        <span className={`flex size-9 items-center justify-center rounded-xl bg-secondary ${iconClassName}`}>
+        <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+          {label}
+        </p>
+        <span
+          className={`flex size-9 items-center justify-center rounded-xl bg-secondary ${iconClassName}`}
+        >
           <Icon className="size-4" />
         </span>
       </div>
@@ -32,7 +43,10 @@ function DetailCard({ label, value, description, icon: Icon, progress, iconClass
         aria-valuenow={Math.round(progress)}
         className="mt-4 h-1.5 overflow-hidden rounded-full bg-secondary"
       >
-        <div className="h-full rounded-full bg-primary transition-[width] duration-500" style={{ width: `${progress}%` }} />
+        <div
+          className="h-full rounded-full bg-primary transition-[width] duration-500"
+          style={{ width: `${progress}%` }}
+        />
       </div>
     </Card>
   );
@@ -45,7 +59,8 @@ export function WeatherDetails({ weather }: { weather: WeatherData }) {
     {
       label: "Humidity",
       value: `${current.humidity}%`,
-      description: current.humidity > 70 ? "The air feels quite humid" : "Comfortable moisture level",
+      description:
+        current.humidity > 70 ? "The air feels quite humid" : "Comfortable moisture level",
       icon: Droplets,
       progress: current.humidity,
       iconClassName: "text-primary",
@@ -69,7 +84,8 @@ export function WeatherDetails({ weather }: { weather: WeatherData }) {
     {
       label: "Pressure",
       value: `${Math.round(current.pressure)} hPa`,
-      description: current.pressure >= 1013 ? "Higher than standard pressure" : "Lower than standard pressure",
+      description:
+        current.pressure >= 1013 ? "Higher than standard pressure" : "Lower than standard pressure",
       icon: Gauge,
       progress: Math.min(100, Math.max(0, ((current.pressure - 960) / 90) * 100)),
       iconClassName: "text-primary",
@@ -77,7 +93,8 @@ export function WeatherDetails({ weather }: { weather: WeatherData }) {
     {
       label: "Visibility",
       value: formatVisibility(current.visibility),
-      description: current.visibility >= 10000 ? "Clear views right now" : "Reduced visibility outdoors",
+      description:
+        current.visibility >= 10000 ? "Clear views right now" : "Reduced visibility outdoors",
       icon: Eye,
       progress: Math.min(100, (current.visibility / 20000) * 100),
       iconClassName: "text-primary",
@@ -88,7 +105,9 @@ export function WeatherDetails({ weather }: { weather: WeatherData }) {
     <section aria-labelledby="weather-details-title">
       <div className="mb-4 flex items-center gap-2">
         <Navigation className="size-4 text-primary" />
-        <h2 id="weather-details-title" className="font-display text-lg font-bold">Weather details</h2>
+        <h2 id="weather-details-title" className="font-display text-lg font-bold">
+          Weather details
+        </h2>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {details.map((detail) => (

@@ -78,7 +78,9 @@ export function WeatherProvider({ children }: { children: ReactNode }) {
   const selectCity = useCallback((city: City, trackRecent = true) => {
     setSelectedCity(city);
     if (trackRecent) {
-      setRecentSearches((current) => [city, ...current.filter((item) => item.id !== city.id)].slice(0, 8));
+      setRecentSearches((current) =>
+        [city, ...current.filter((item) => item.id !== city.id)].slice(0, 8),
+      );
     }
   }, []);
 
@@ -99,7 +101,10 @@ export function WeatherProvider({ children }: { children: ReactNode }) {
     (cityId: string) => favorites.some((city) => city.id === cityId),
     [favorites],
   );
-  const toggleTheme = useCallback(() => setTheme((current) => (current === "light" ? "dark" : "light")), []);
+  const toggleTheme = useCallback(
+    () => setTheme((current) => (current === "light" ? "dark" : "light")),
+    [],
+  );
 
   const value = useMemo<WeatherContextValue>(
     () => ({

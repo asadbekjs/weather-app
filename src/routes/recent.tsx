@@ -7,9 +7,15 @@ export const Route = createFileRoute("/recent")({
   head: () => ({
     meta: [
       { title: "Recent Searches — WeatherNow" },
-      { name: "description", content: "Return quickly to your recent city weather searches on WeatherNow." },
+      {
+        name: "description",
+        content: "Return quickly to your recent city weather searches on WeatherNow.",
+      },
       { property: "og:title", content: "Recent Searches — WeatherNow" },
-      { property: "og:description", content: "Your latest weather searches, ready when you need them." },
+      {
+        property: "og:description",
+        content: "Your latest weather searches, ready when you need them.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

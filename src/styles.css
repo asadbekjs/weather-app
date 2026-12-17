@@ -11,10 +11,10 @@
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: var(--radius) + 4px;
-  --radius-2xl: var(--radius) + 8px;
-  --radius-3xl: var(--radius) + 12px;
-  --radius-4xl: var(--radius) + 16px;
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Space Grotesk", "Manrope", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
@@ -154,30 +154,56 @@
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes fade-in {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
-  html { scroll-behavior: smooth; }
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     min-width: 320px;
     background-color: var(--color-background);
     background-image:
-      radial-gradient(circle at 5% -5%, color-mix(in oklab, var(--primary) 9%, transparent), transparent 30rem),
-      radial-gradient(circle at 95% 25%, color-mix(in oklab, var(--accent) 5%, transparent), transparent 28rem);
+      radial-gradient(
+        circle at 5% -5%,
+        color-mix(in oklab, var(--primary) 9%, transparent),
+        transparent 30rem
+      ),
+      radial-gradient(
+        circle at 95% 25%,
+        color-mix(in oklab, var(--accent) 5%, transparent),
+        transparent 28rem
+      );
     background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "ss02";
   }
-  ::selection { background: color-mix(in oklab, var(--primary) 25%, transparent); }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 25%, transparent);
+  }
 }
 
 .weather-scrollbar {
@@ -185,12 +211,21 @@
   scrollbar-color: var(--border) transparent;
 }
 
-.weather-scrollbar::-webkit-scrollbar { height: 5px; }
-.weather-scrollbar::-webkit-scrollbar-track { background: transparent; }
-.weather-scrollbar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+.weather-scrollbar::-webkit-scrollbar {
+  height: 5px;
+}
+.weather-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.weather-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

@@ -42,5 +42,12 @@ export function WeatherIcon({
   strokeWidth = 1.6,
 }: WeatherIconProps) {
   const Icon = getIcon(code, isDay);
-  return <Icon aria-hidden="true" size={size} strokeWidth={strokeWidth} className={cn("shrink-0", className)} />;
+  return (
+    <Icon
+      aria-hidden="true"
+      size={size}
+      strokeWidth={strokeWidth}
+      className={cn("shrink-0", className)}
+    />
+  );
 }

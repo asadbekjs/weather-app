@@ -10,15 +10,24 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "WeatherNow — Live Weather & 7-Day Forecast" },
-      { name: "description", content: "Search live weather worldwide with current conditions, hourly forecasts, and a clear 7-day outlook." },
+      {
+        name: "description",
+        content:
+          "Search live weather worldwide with current conditions, hourly forecasts, and a clear 7-day outlook.",
+      },
       { property: "og:title", content: "WeatherNow — Live Weather & 7-Day Forecast" },
-      { property: "og:description", content: "Beautiful, live weather for every place that matters." },
+      {
+        property: "og:description",
+        content: "Beautiful, live weather for every place that matters.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   loader: async ({ context }) => {
-    await context.queryClient.ensureQueryData(weatherQueryOptions(DEFAULT_CITY)).catch(() => undefined);
+    await context.queryClient
+      .ensureQueryData(weatherQueryOptions(DEFAULT_CITY))
+      .catch(() => undefined);
   },
   pendingComponent: DashboardSkeleton,
   errorComponent: RouteError,

@@ -12,20 +12,40 @@ import { cityLocationLabel, formatTemperature, getWeatherDescription } from "@/l
 import { weatherQueryOptions } from "@/services/weatherApi";
 import type { City } from "@/types/weather";
 
-function CityWeatherCard({ city, onOpen, onRemove }: { city: City; onOpen: () => void; onRemove?: () => void }) {
+function CityWeatherCard({
+  city,
+  onOpen,
+  onRemove,
+}: {
+  city: City;
+  onOpen: () => void;
+  onRemove?: () => void;
+}) {
   const { unit } = useWeather();
   const weatherQuery = useQuery(weatherQueryOptions(city));
   const weather = weatherQuery.data;
 
   return (
     <Card className="group relative overflow-hidden rounded-3xl border-border/70 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-primary/30">
-      <button type="button" onClick={onOpen} className="block w-full p-5 text-left sm:p-6" aria-label={`View weather for ${city.name}`}>
+      <button
+        type="button"
+        onClick={onOpen}
+        className="block w-full p-5 text-left sm:p-6"
+        aria-label={`View weather for ${city.name}`}
+      >
         <div className="flex items-start justify-between gap-4 pr-8">
           <div className="min-w-0">
             <h2 className="truncate font-display text-xl font-bold">{city.name}</h2>
             <p className="mt-1 truncate text-xs text-muted-foreground">{cityLocationLabel(city)}</p>
           </div>
-          {weather ? <WeatherIcon code={weather.current.weatherCode} isDay={weather.current.isDay} size={36} className="text-primary" /> : null}
+          {weather ? (
+            <WeatherIcon
+              code={weather.current.weatherCode}
+              isDay={weather.current.isDay}
+              size={36}
+              className="text-primary"
+            />
+          ) : null}
         </div>
 
         {weatherQuery.isPending ? (
@@ -39,13 +59,28 @@ function CityWeatherCard({ city, onOpen, onRemove }: { city: City; onOpen: () =>
           </div>
         ) : (
           <div className="mt-6">
-            <p className="font-display text-5xl font-semibold tracking-[-0.05em]">{formatTemperature(weather.current.temperature, unit, true)}</p>
-            <p className="mt-2 text-sm font-medium">{getWeatherDescription(weather.current.weatherCode, weather.current.isDay)}</p>
+            <p className="font-display text-5xl font-semibold tracking-[-0.05em]">
+              {formatTemperature(weather.current.temperature, unit, true)}
+            </p>
+            <p className="mt-2 text-sm font-medium">
+              {getWeatherDescription(weather.current.weatherCode, weather.current.isDay)}
+            </p>
             <div className="mt-5 flex items-center justify-between gap-3 border-t pt-4 text-xs text-muted-foreground">
               <span>
-                H: {formatTemperature(weather.daily[0]?.temperatureMax ?? weather.current.temperature, unit)} · L: {formatTemperature(weather.daily[0]?.temperatureMin ?? weather.current.temperature, unit)}
+                H:{" "}
+                {formatTemperature(
+                  weather.daily[0]?.temperatureMax ?? weather.current.temperature,
+                  unit,
+                )}{" "}
+                · L:{" "}
+                {formatTemperature(
+                  weather.daily[0]?.temperatureMin ?? weather.current.temperature,
+                  unit,
+                )}
               </span>
-              <span className="flex items-center gap-1 font-medium text-primary">View <ArrowRight className="size-3" /></span>
+              <span className="flex items-center gap-1 font-medium text-primary">
+                View <ArrowRight className="size-3" />
+              </span>
             </div>
           </div>
         )}
@@ -67,7 +102,8 @@ function CityWeatherCard({ city, onOpen, onRemove }: { city: City; onOpen: () =>
 }
 
 export function CityCollection({ type }: { type: "favorites" | "recent" }) {
-  const { favorites, recentSearches, selectCity, removeFavorite, clearRecentSearches } = useWeather();
+  const { favorites, recentSearches, selectCity, removeFavorite, clearRecentSearches } =
+    useWeather();
   const navigate = useNavigate();
   const cities = type === "favorites" ? favorites : recentSearches;
   const isFavorites = type === "favorites";
@@ -88,7 +124,9 @@ export function CityCollection({ type }: { type: "favorites" | "recent" }) {
             {isFavorites ? "Favorite cities" : "Recent searches"}
           </h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            {isFavorites ? "Live weather for the places that matter to you." : "Your eight latest city searches, saved on this device."}
+            {isFavorites
+              ? "Live weather for the places that matter to you."
+              : "Your eight latest city searches, saved on this device."}
           </p>
         </div>
         {!isFavorites && cities.length > 0 ? (
@@ -111,7 +149,9 @@ export function CityCollection({ type }: { type: "favorites" | "recent" }) {
           <span className="flex size-20 items-center justify-center rounded-3xl bg-primary/10 text-primary">
             {isFavorites ? <Heart className="size-9" /> : <Clock3 className="size-9" />}
           </span>
-          <h2 className="mt-6 font-display text-2xl font-bold">{isFavorites ? "No favorite cities yet" : "No recent searches"}</h2>
+          <h2 className="mt-6 font-display text-2xl font-bold">
+            {isFavorites ? "No favorite cities yet" : "No recent searches"}
+          </h2>
           <p className="mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
             {isFavorites
               ? "Search for a city and tap the heart on its weather panel to keep it close."

@@ -7,9 +7,15 @@ export const Route = createFileRoute("/favorites")({
   head: () => ({
     meta: [
       { title: "Favorite Cities — WeatherNow" },
-      { name: "description", content: "See live weather at a glance for all your favorite cities, saved on your device." },
+      {
+        name: "description",
+        content: "See live weather at a glance for all your favorite cities, saved on your device.",
+      },
       { property: "og:title", content: "Favorite Cities — WeatherNow" },
-      { property: "og:description", content: "Quick weather updates for the places that matter to you." },
+      {
+        property: "og:description",
+        content: "Quick weather updates for the places that matter to you.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

@@ -21,10 +21,15 @@ export function AppHeader() {
           <span className="flex size-10 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-glow">
             <CloudSun className="size-6" strokeWidth={1.8} />
           </span>
-          <span className="font-display text-xl font-bold tracking-[-0.04em]">Weather<span className="text-primary">Now</span></span>
+          <span className="font-display text-xl font-bold tracking-[-0.04em]">
+            Weather<span className="text-primary">Now</span>
+          </span>
         </Link>
 
-        <nav aria-label="Main navigation" className="order-3 grid w-full grid-cols-3 gap-1 rounded-2xl bg-secondary/70 p-1 md:order-none md:w-auto md:grid-cols-none md:grid-flow-col">
+        <nav
+          aria-label="Main navigation"
+          className="order-3 grid w-full grid-cols-3 gap-1 rounded-2xl bg-secondary/70 p-1 md:order-none md:w-auto md:grid-cols-none md:grid-flow-col"
+        >
           {navItems.map((item) => (
             <Link
               key={item.to}
@@ -34,17 +39,28 @@ export function AppHeader() {
               inactiveProps={{ className: "text-muted-foreground hover:text-foreground" }}
               className="relative flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-colors sm:px-4 sm:text-sm"
             >
-              <item.icon className={cn("size-4", item.to === "/favorites" && hydrated && favorites.length > 0 && "text-primary")} />
+              <item.icon
+                className={cn(
+                  "size-4",
+                  item.to === "/favorites" && hydrated && favorites.length > 0 && "text-primary",
+                )}
+              />
               {item.label}
               {item.to === "/favorites" && hydrated && favorites.length > 0 ? (
-                <span className="flex size-5 items-center justify-center rounded-full bg-primary/12 text-[10px] text-primary">{favorites.length}</span>
+                <span className="flex size-5 items-center justify-center rounded-full bg-primary/12 text-[10px] text-primary">
+                  {favorites.length}
+                </span>
               ) : null}
             </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
-          <div role="group" aria-label="Temperature unit" className="flex rounded-xl border bg-card p-1 shadow-xs">
+          <div
+            role="group"
+            aria-label="Temperature unit"
+            className="flex rounded-xl border bg-card p-1 shadow-xs"
+          >
             <button
               type="button"
               aria-pressed={unit === "celsius"}
